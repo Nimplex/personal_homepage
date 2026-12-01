@@ -3,20 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
     <title>Przemysław Szafraniec</title>
     <style>
-        :root {
-            --champagne: #FBEED2;
+        @font-face {
+            font-family: "InterVariable";
+            src: url("./assets/inter-font/InterVariable.ttf") format("truetype");
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
 
-            font-family: "Inter", sans-serif;
+        :root {
+            --background: #FBF7EE;
+            --foreground: #1F1B16;
+            --accent: #7A4A00;
+
+            font-family: "InterVariable", sans-serif;
             font-optical-sizing: auto;
             font-style: normal;
             line-height: 1.5;
 
-            background: var(--champagne);
+            color: var(--foreground);
+            background: var(--background);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background: #15130F;
+                --foreground: #E9E4D8;
+                --accent: #f0B44C;
+            }
         }
 
         body {
@@ -30,9 +46,27 @@
             margin: 2rem 0;
         }
 
+        header {
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            details {
+                summary {
+                    cursor: pointer;
+                    text-align: center;
+                }
+                text-align: justify;
+            }
+        }
+
         a {
             position: relative;
-            color: #9d6b00;
+            color: var(--accent);
             text-decoration: none;
             font-weight: bold;
             border-bottom: 2px solid currentColor;
@@ -61,18 +95,6 @@
             &:hover::before {
                 transform: scaleX(1);
             }
-        }
-
-        header {
-            h1 {
-                font-size: 2rem;
-                margin-bottom: 0.5rem;
-                font-style: italic;
-            }
-        }
-
-        footer {
-            text-align: center;
         }
     </style>
 </head>
@@ -113,10 +135,11 @@
         <p>The source code for this website is available on <a href="https://github.com/nimplex/personal_homepage" rel="noopener" target="_blank">GitHub</a> and is licensed under the <a href="/LICENSE" rel="noopener" target="_blank">MIT License</a>.</p>
         <p>Original written content is available under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="external noopener noreferrer" target="_blank">CC BY 4.0 license</a>; source code and third-party media are excluded and remain under their respective terms.</p>
         <details>
-            <summary>Image credits and licenses</summary>
+            <summary>Asset credits and licenses</summary>
             <ul>
                 <li>Polish flag animation: Dave Johnston, <a href="https://commons.wikimedia.org/wiki/File:Animated-Flag-Poland.gif" rel="external noopener noreferrer" target="_blank">Animated-Flag-Poland.gif</a> on Wikimedia Commons.</li>
                 <li>Arch Linux “Crystal” icon, based on the <a href="https://sources.archlinux.org/other/artwork/archlinux-artwork-1.6.tar.gz" rel="external noopener noreferrer" target="_blank">Arch Linux artwork 1.6 archive</a>, which credits Thayer Williams. Animation by Przemysław Szafraniec. This adaptation is licensed under <a href="./assets/arch-source/COPYING">CC BY-NC-SA 3.0</a>. Arch Linux and its logo are trademarks of Arch Linux; use here identifies the operating system and does not imply endorsement.</li>
+                <li>Inter font by <a href="https://github.com/rsms/inter" rel="external noopener noreferrer" target="_blank">The Inter Project Authors</a>, licensed under the <a href="./assets/inter-font/LICENSE.txt">SIL Open Font License 1.1</a>.</li>
             </ul>
         </details>
         <time class="current-date" datetime="" data-setInner="true"></time>
