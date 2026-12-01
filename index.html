@@ -37,6 +37,13 @@
             font-weight: bold;
             border-bottom: 2px solid currentColor;
 
+            &:has(img) {
+                display: inline-flex;
+                align-items: center;
+                vertical-align: middle;
+                border: none;
+            }
+
             &::before {
                 content: "";
                 position: absolute;
@@ -78,22 +85,40 @@
     <hr>
     
     <main>
+        <p>My public GPG key is: <code>92512F3F72E68A5CD2B53C94C5DDD2D12B294CB8</code> also available on <a href="https://keys.openpgp.org/vks/v1/by-fingerprint/92512F3F72E68A5CD2B53C94C5DDD2D12B294CB8" rel="external noopener noreferrer" target="_blank">OpenPGP</a>.</p>
         <p>I'm passionate about programming, technology, ham radio, music, electronics and cars. Currently I'm working on various projects including:</p>
         <ul>
             <li><a href="https://github.com/Awwtism-Studio" rel="noopener" target="_blank">Awwtism</a> game studio (<time datetime="2025">2025</time> - <time datetime="" class="current-date">currently</time>)</li>
             <li>...</li>
         </ul>
-        <p>My main rig runs on Arch Linux (hyprland in the past, currently Plasma 6), my editor of choice is <a href="https://helix-editor.com/" rel="external noopener noreferrer" target="_blank">Helix</a>. You can find my current dotfiles (updated regulary) in this <a href="https://codeberg.org/nimplex/dotfiles" rel="external noopener noreferrer target="_blank">repo</a>.</p>
-        <p>My public GPG key is: <code>92512F3F72E68A5CD2B53C94C5DDD2D12B294CB8</code> also available on <a href="https://keys.openpgp.org/vks/v1/by-fingerprint/92512F3F72E68A5CD2B53C94C5DDD2D12B294CB8" rel="external noopener noreferrer" target="_blank">OpenPGP</a>.</p>
+        <p>My main rig runs on Arch Linux <a href="./assets/arch.webp" rel="noopener" target="_blank" aria-label="Arch Linux logo spinning (full resolution)"><img src="./assets/arch.webp" alt="Arch Linux logo spinning" height="20"></a> (hyprland in the past, currently Plasma 6), my editor of choice is <a href="https://helix-editor.com/" rel="external noopener noreferrer" target="_blank">Helix</a>. You can find my current dotfiles (updated regularly) in this <a href="https://codeberg.org/nimplex/dotfiles" rel="external noopener noreferrer target="_blank">repo</a>.</p>
+        <p>Currently my guitar rig consists of:</p>
+        <ul>
+            <li>Schecter 7-th anniv Demon-6 ASB (with static bridge)</li>
+            <li>Jackson King V KVXMG BK (my favourite ❤️)</li>
+            <li>Ibanez SR305EB-WK (5 string bass)</li>
+            <li>Line 6 Catalyst 60</li>
+            <li>Behringer UC200</li>
+            <li>Behringer SL 75C</li>
+            <li>Behringer u-phoria UM2 (hopefully will be replaced soon)</li>
+        </ul>
+        <p>My HAM rig consists of only one radio for now: <a href="https://www.rigpix.com/mischam/quansheng_uvk5.htm" rel="external noopener noreferrer" target="_blank" aria-label="Quansheng UV-K5 on RigPix">Quansheng UV-K5</a> flashed with the <a href="https://github.com/armel/uv-k1-k5v3-firmware-custom" rel="external noopener noreferrer" target="_blank">F4HWN Fusion firmware</a>.</p>
         <p>You can find more information about my work on my <a href="https://github.com/nimplex" rel="noopener" target="_blank">GitHub</a> or <a href="https://codeberg.org/nimplex" rel="noopener" target="_blank">Codeberg</a>.</p>
     </main>
 
     <hr>
 
     <footer>
-        <p>made in Poland</p>
+        <p>Made in Poland <a href="./assets/Animated-Flag-Poland.gif" rel="noopener" target="_blank" aria-label="Animated Poland flag (full resolution)"><img src="./assets/Animated-Flag-Poland.gif" alt="Poland flag" height="20"></a></p>
         <p>The source code for this website is available on <a href="https://github.com/nimplex/personal_homepage" rel="noopener" target="_blank">GitHub</a> and is licensed under the <a href="/LICENSE" rel="noopener" target="_blank">MIT License</a>.</p>
-        <p>All content is available under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0 license</a>.</p>
+        <p>Original written content is available under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="external noopener noreferrer" target="_blank">CC BY 4.0 license</a>; source code and third-party media are excluded and remain under their respective terms.</p>
+        <details>
+            <summary>Image credits and licenses</summary>
+            <ul>
+                <li>Polish flag animation: Dave Johnston, <a href="https://commons.wikimedia.org/wiki/File:Animated-Flag-Poland.gif" rel="external noopener noreferrer" target="_blank">Animated-Flag-Poland.gif</a> on Wikimedia Commons.</li>
+                <li>Arch Linux “Crystal” icon, based on the <a href="https://sources.archlinux.org/other/artwork/archlinux-artwork-1.6.tar.gz" rel="external noopener noreferrer" target="_blank">Arch Linux artwork 1.6 archive</a>, which credits Thayer Williams. Animation by Przemysław Szafraniec. This adaptation is licensed under <a href="./assets/arch-source/COPYING">CC BY-NC-SA 3.0</a>. Arch Linux and its logo are trademarks of Arch Linux; use here identifies the operating system and does not imply endorsement.</li>
+            </ul>
+        </details>
         <time class="current-date" datetime="" data-setInner="true"></time>
     </footer>
 
