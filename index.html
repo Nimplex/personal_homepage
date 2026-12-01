@@ -50,9 +50,22 @@
 
             header {
                 h1 {
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
                     font-size: 2rem;
                     margin-bottom: 0.5rem;
                 }
+                picture {
+                    height: 40px;
+                }
+            }
+
+            h2 {
+                margin-top: 2rem;
+                padding-left: 0.75rem;
+                border-left: 3px solid var(--accent);
+                font-size: 1.25rem;
             }
 
             footer {
@@ -111,7 +124,13 @@
 
     <body>
         <header>
-            <h1>Przemysław Szafraniec</h1>
+            <h1>
+                Przemysław Szafraniec
+                <picture>
+                    <source srcset="./assets/duck_spin-static.png" media="(prefers-reduced-motion: reduce)" />
+                    <img src="./assets/duck_spin.gif" alt="Duck spinning" height="40" />
+                </picture>
+            </h1>
             <p>
                 Also known as: nimplex,
                 <a href="https://qrz.com/db/SO1L" rel="author noopener" target="_blank">SO1L</a>
@@ -143,8 +162,9 @@
                 </li>
                 <li>...</li>
             </ul>
+            <h2>PC setup</h2>
             <p>
-                My main rig runs on Arch Linux
+                My main PC runs on Arch Linux
                 <a
                     href="./assets/arch.webp"
                     rel="noopener"
@@ -163,9 +183,10 @@
                     >repo</a
                 >.
             </p>
-            <p>Currently my guitar rig consists of:</p>
+            <h2>Guitar and audio gear</h2>
+            <p>Currently, my guitar and audio setup consists of:</p>
             <ul>
-                <li>Schecter 7-th anniv Demon-6 ASB (with static bridge)</li>
+                <li>Schecter 70th Anniversary Demon-6 ASB (with a fixed bridge)</li>
                 <li>
                     Jackson King V KVXMG BK (my favourite
                     <span aria-hidden="true">❤️</span>)
@@ -174,10 +195,11 @@
                 <li>Line 6 Catalyst 60</li>
                 <li>Behringer UC200</li>
                 <li>Behringer SL 75C</li>
-                <li>Behringer u-phoria UM2 (hopefully will be replaced soon)</li>
+                <li>Behringer U-Phoria UM2 (which I hope to replace soon)</li>
             </ul>
+            <h2>Ham radio</h2>
             <p>
-                My HAM rig consists of only one radio for now:
+                My ham radio setup currently consists of one radio:
                 <a
                     href="https://www.rigpix.com/mischam/quansheng_uvk6.htm"
                     rel="external noopener noreferrer"
