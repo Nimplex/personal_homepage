@@ -1,163 +1,348 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Przemysław Szafraniec</title>
-    <style>
-        @font-face {
-            font-family: "InterVariable";
-            src: url("./assets/inter-font/InterVariable.ttf") format("truetype");
-            font-weight: 100 900;
-            font-style: normal;
-            font-display: swap;
-        }
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Przemysław Szafraniec</title>
+        <style>
+            @font-face {
+                font-family: "InterVariable";
+                src: url("./assets/inter-font/InterVariable.ttf")
+                    format("truetype");
+                font-weight: 100 900;
+                font-style: normal;
+                font-display: swap;
+            }
 
-        :root {
-            --background: #FBF7EE;
-            --foreground: #1F1B16;
-            --accent: #7A4A00;
-
-            font-family: "InterVariable", sans-serif;
-            font-optical-sizing: auto;
-            font-style: normal;
-            line-height: 1.5;
-
-            color: var(--foreground);
-            background: var(--background);
-        }
-
-        @media (prefers-color-scheme: dark) {
             :root {
-                --background: #15130F;
-                --foreground: #E9E4D8;
-                --accent: #f0B44C;
+                --background: #fbf7ee;
+                --foreground: #1f1b16;
+                --accent: #7a4a00;
+
+                font-family: "InterVariable", sans-serif;
+                font-optical-sizing: auto;
+                font-style: normal;
+                line-height: 1.5;
+
+                color: var(--foreground);
+                background: var(--background);
             }
-        }
 
-        body {
-            margin: 0;
-            padding: 1rem;
-            max-width: 880px;
-            margin: 0 auto;
-        }
-
-        header, main, footer {
-            margin: 2rem 0;
-        }
-
-        header {
-            h1 {
-                font-size: 2rem;
-                margin-bottom: 0.5rem;
-            }
-        }
-
-        footer {
-            text-align: center;
-            details {
-                summary {
-                    cursor: pointer;
-                    text-align: center;
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --background: #15130f;
+                    --foreground: #e9e4d8;
+                    --accent: #f0b44c;
                 }
-                text-align: justify;
-            }
-        }
-
-        a {
-            position: relative;
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: bold;
-            border-bottom: 2px solid currentColor;
-
-            &:has(img) {
-                display: inline-flex;
-                align-items: center;
-                vertical-align: middle;
-                border: none;
             }
 
-            &::before {
-                content: "";
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                height: 100%;
-                background-color: currentColor;
-                opacity: 0.25;
-                transform: scaleX(0);
-                transform-origin: left;
-                transition: transform 0.25s ease-in-out;
+            body {
+                margin: 0;
+                padding: 1rem;
+                max-width: 880px;
+                margin: 0 auto;
             }
 
-            &:hover::before {
-                transform: scaleX(1);
+            header,
+            main,
+            footer {
+                margin: 2rem 0;
             }
-        }
-    </style>
-</head>
-<body>
-    <header>
-        <h1>Przemysław Szafraniec</h1>
-        <p>Also known as: nimplex, <a href="https://qrz.com/db/SO1L" rel="author noopener" target="_blank">SO1L</a></p>
-    </header>
 
-    <hr>
-    
-    <main>
-        <p>My public GPG key is: <code>92512F3F72E68A5CD2B53C94C5DDD2D12B294CB8</code> also available on <a href="https://keys.openpgp.org/vks/v1/by-fingerprint/92512F3F72E68A5CD2B53C94C5DDD2D12B294CB8" rel="external noopener noreferrer" target="_blank">OpenPGP</a>.</p>
-        <p>I'm passionate about programming, technology, ham radio, music, electronics and cars. Currently I'm working on various projects including:</p>
-        <ul>
-            <li><a href="https://github.com/Awwtism-Studio" rel="noopener" target="_blank">Awwtism</a> game studio (<time datetime="2025">2025</time> - <time datetime="" class="current-date">currently</time>)</li>
-            <li>...</li>
-        </ul>
-        <p>My main rig runs on Arch Linux <a href="./assets/arch.webp" rel="noopener" target="_blank" aria-label="Arch Linux logo spinning (full resolution)"><img src="./assets/arch.webp" alt="Arch Linux logo spinning" height="20"></a> (hyprland in the past, currently Plasma 6), my editor of choice is <a href="https://helix-editor.com/" rel="external noopener noreferrer" target="_blank">Helix</a>. You can find my current dotfiles (updated regularly) in this <a href="https://codeberg.org/nimplex/dotfiles" rel="external noopener noreferrer" target="_blank">repo</a>.</p>
-        <p>Currently my guitar rig consists of:</p>
-        <ul>
-            <li>Schecter 7-th anniv Demon-6 ASB (with static bridge)</li>
-            <li>Jackson King V KVXMG BK (my favourite ❤️)</li>
-            <li>Ibanez SR305EB-WK (5 string bass)</li>
-            <li>Line 6 Catalyst 60</li>
-            <li>Behringer UC200</li>
-            <li>Behringer SL 75C</li>
-            <li>Behringer u-phoria UM2 (hopefully will be replaced soon)</li>
-        </ul>
-        <p>My HAM rig consists of only one radio for now: <a href="https://www.rigpix.com/mischam/quansheng_uvk6.htm" rel="external noopener noreferrer" target="_blank" aria-label="Quansheng UV-K6 on RigPix">Quansheng UV-K6</a> flashed with the <a href="https://github.com/armel/uv-k1-k5v3-firmware-custom" rel="external noopener noreferrer" target="_blank">F4HWN Fusion firmware</a>.</p>
-        <p>You can find more information about my work on my <a href="https://github.com/nimplex" rel="noopener" target="_blank">GitHub</a> or <a href="https://codeberg.org/nimplex" rel="noopener" target="_blank">Codeberg</a>.</p>
-    </main>
+            header {
+                h1 {
+                    font-size: 2rem;
+                    margin-bottom: 0.5rem;
+                }
+            }
 
-    <hr>
+            footer {
+                text-align: center;
 
-    <footer>
-        <p>Made in Poland <a href="./assets/Animated-Flag-Poland.gif" rel="noopener" target="_blank" aria-label="Animated Poland flag (full resolution)"><img src="./assets/Animated-Flag-Poland.gif" alt="Poland flag" height="20"></a></p>
-        <p>The source code for this website is available on <a href="https://github.com/nimplex/personal_homepage" rel="noopener" target="_blank">GitHub</a> and is licensed under the <a href="/LICENSE" rel="noopener" target="_blank">MIT License</a>.</p>
-        <p>Original written content is available under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="external noopener noreferrer" target="_blank">CC BY 4.0 license</a>; source code and third-party media are excluded and remain under their respective terms.</p>
-        <details>
-            <summary>Asset credits and licenses</summary>
+                details {
+                    summary {
+                        cursor: pointer;
+                        text-align: center;
+                    }
+
+                    text-align: justify;
+                }
+            }
+
+            a {
+                position: relative;
+                color: var(--accent);
+                text-decoration: none;
+                font-weight: bold;
+                border-bottom: 2px solid currentColor;
+
+                &:has(picture) {
+                    display: inline-flex;
+                    align-items: center;
+                    vertical-align: middle;
+                    border: none;
+                }
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-color: currentColor;
+                    opacity: 0.25;
+                    transform: scaleX(0);
+                    transform-origin: left;
+                    transition: transform 0.25s ease-in-out;
+                }
+
+                &:hover::before {
+                    transform: scaleX(1);
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                a::before {
+                    content: none;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <header>
+            <h1>Przemysław Szafraniec</h1>
+            <p>
+                Also known as: nimplex,
+                <a
+                    href="https://qrz.com/db/SO1L"
+                    rel="author noopener"
+                    target="_blank"
+                    >SO1L</a
+                >
+            </p>
+        </header>
+
+        <hr />
+
+        <main>
+            <p>
+                My public GPG key is:
+                <code>92512F3F72E68A5CD2B53C94C5DDD2D12B294CB8</code> also
+                available on
+                <a
+                    href="https://keys.openpgp.org/vks/v1/by-fingerprint/92512F3F72E68A5CD2B53C94C5DDD2D12B294CB8"
+                    rel="external noopener noreferrer"
+                    target="_blank"
+                    >OpenPGP</a
+                >.
+            </p>
+            <p>
+                I'm passionate about programming, technology, ham radio, music,
+                electronics and cars. Currently I'm working on various projects
+                including:
+            </p>
             <ul>
-                <li>Polish flag animation: Dave Johnston, <a href="https://commons.wikimedia.org/wiki/File:Animated-Flag-Poland.gif" rel="external noopener noreferrer" target="_blank">Animated-Flag-Poland.gif</a> on Wikimedia Commons.</li>
-                <li>Arch Linux “Crystal” icon, based on the <a href="https://sources.archlinux.org/other/artwork/archlinux-artwork-1.6.tar.gz" rel="external noopener noreferrer" target="_blank">Arch Linux artwork 1.6 archive</a>, which credits Thayer Williams. Animation by Przemysław Szafraniec. This adaptation is licensed under <a href="./assets/arch-source/COPYING">CC BY-NC-SA 3.0</a>. Arch Linux and its logo are trademarks of Arch Linux; use here identifies the operating system and does not imply endorsement.</li>
-                <li>Inter font by <a href="https://github.com/rsms/inter" rel="external noopener noreferrer" target="_blank">The Inter Project Authors</a>, licensed under the <a href="./assets/inter-font/LICENSE.txt">SIL Open Font License 1.1</a>.</li>
+                <li>
+                    <a
+                        href="https://github.com/Awwtism-Studio"
+                        rel="noopener"
+                        target="_blank"
+                        >Awwtism</a
+                    >
+                    game studio (<time datetime="2025">2025</time> -
+                    <time datetime="2026" class="current-date">currently</time>)
+                </li>
+                <li>...</li>
             </ul>
-        </details>
-        <time class="current-date" datetime="" data-setInner="true"></time>
-    </footer>
+            <p>
+                My main rig runs on Arch Linux
+                <a
+                    href="./assets/arch.webp"
+                    rel="noopener"
+                    target="_blank"
+                    aria-label="Arch Linux logo spinning (full resolution)"
+                >
+                    <picture>
+                        <source
+                            srcset="./assets/arch-static.webp"
+                            media="(prefers-reduced-motion: reduce)"
+                        />
+                        <img
+                            src="./assets/arch.webp"
+                            alt="Arch Linux logo spinning"
+                            height="20"
+                        />
+                    </picture>
+                </a>
+                (hyprland in the past, currently Plasma 6), my editor of choice
+                is
+                <a
+                    href="https://helix-editor.com/"
+                    rel="external noopener noreferrer"
+                    target="_blank"
+                    >Helix</a
+                >. You can find my current dotfiles (updated regularly) in this
+                <a
+                    href="https://codeberg.org/nimplex/dotfiles"
+                    rel="external noopener noreferrer"
+                    target="_blank"
+                    >repo</a
+                >.
+            </p>
+            <p>Currently my guitar rig consists of:</p>
+            <ul>
+                <li>Schecter 7-th anniv Demon-6 ASB (with static bridge)</li>
+                <li>
+                    Jackson King V KVXMG BK (my favourite
+                    <span aria-hidden="true">❤️</span>)
+                </li>
+                <li>Ibanez SR305EB-WK (5 string bass)</li>
+                <li>Line 6 Catalyst 60</li>
+                <li>Behringer UC200</li>
+                <li>Behringer SL 75C</li>
+                <li>
+                    Behringer u-phoria UM2 (hopefully will be replaced soon)
+                </li>
+            </ul>
+            <p>
+                My HAM rig consists of only one radio for now:
+                <a
+                    href="https://www.rigpix.com/mischam/quansheng_uvk6.htm"
+                    rel="external noopener noreferrer"
+                    target="_blank"
+                    aria-label="Quansheng UV-K6 on RigPix"
+                    >Quansheng UV-K6</a
+                >
+                flashed with the
+                <a
+                    href="https://github.com/armel/uv-k1-k5v3-firmware-custom"
+                    rel="external noopener noreferrer"
+                    target="_blank"
+                    >F4HWN Fusion firmware</a
+                >.
+            </p>
+            <p>
+                You can find more information about my work on my
+                <a
+                    href="https://github.com/nimplex"
+                    rel="noopener"
+                    target="_blank"
+                    >GitHub</a
+                >
+                or
+                <a
+                    href="https://codeberg.org/nimplex"
+                    rel="noopener"
+                    target="_blank"
+                    >Codeberg</a
+                >.
+            </p>
+        </main>
 
-    <script>
-        window.addEventListener("DOMContentLoaded", function () {
-            const currentDateSel = document.getElementsByClassName("current-date");
-            const date = new Date();                
+        <hr />
 
-            for (const element of currentDateSel)
-            {
-                element.dateTime = date.toISOString();
+        <footer>
+            <p>
+                Made in Poland
+                <a
+                    href="./assets/Animated-Flag-Poland.gif"
+                    rel="noopener"
+                    target="_blank"
+                    aria-label="Animated Poland flag (full resolution)"
+                    ><picture
+                        ><source
+                            srcset="./assets/Animated-Flag-Poland-static.png"
+                            media="(prefers-reduced-motion: reduce)" />
+                        <img
+                            src="./assets/Animated-Flag-Poland.gif"
+                            alt="Poland flag"
+                            height="20" /></picture
+                ></a>
+            </p>
+            <p>
+                The source code for this website is available on
+                <a
+                    href="https://github.com/nimplex/personal_homepage"
+                    rel="noopener"
+                    target="_blank"
+                    >GitHub</a
+                >
+                and is licensed under the
+                <a href="/LICENSE" rel="noopener" target="_blank">MIT License</a
+                >.
+            </p>
+            <p>
+                Original written content is available under the
+                <a
+                    href="https://creativecommons.org/licenses/by/4.0/"
+                    rel="external noopener noreferrer"
+                    target="_blank"
+                    >CC BY 4.0 license</a
+                >; source code and third-party media are excluded and remain
+                under their respective terms.
+            </p>
+            <details>
+                <summary>Asset credits and licenses</summary>
+                <ul>
+                    <li>
+                        Polish flag animation: Dave Johnston,
+                        <a
+                            href="https://commons.wikimedia.org/wiki/File:Animated-Flag-Poland.gif"
+                            rel="external noopener noreferrer"
+                            target="_blank"
+                            >Animated-Flag-Poland.gif</a
+                        >
+                        on Wikimedia Commons.
+                    </li>
+                    <li>
+                        Arch Linux “Crystal” icon, based on the
+                        <a
+                            href="https://sources.archlinux.org/other/artwork/archlinux-artwork-1.6.tar.gz"
+                            rel="external noopener noreferrer"
+                            target="_blank"
+                            >Arch Linux artwork 1.6 archive</a
+                        >, which credits Thayer Williams. Animation by
+                        Przemysław Szafraniec. This adaptation is licensed under
+                        <a href="./assets/arch-source/COPYING"
+                            >CC BY-NC-SA 3.0</a
+                        >. Arch Linux and its logo are trademarks of Arch Linux;
+                        use here identifies the operating system and does not
+                        imply endorsement.
+                    </li>
+                    <li>
+                        Inter font by
+                        <a
+                            href="https://github.com/rsms/inter"
+                            rel="external noopener noreferrer"
+                            target="_blank"
+                            >The Inter Project Authors</a
+                        >, licensed under the
+                        <a href="./assets/inter-font/LICENSE.txt"
+                            >SIL Open Font License 1.1</a
+                        >.
+                    </li>
+                </ul>
+            </details>
+            <time class="current-date" datetime="2026" data-setInner="true"
+                >2026</time
+            >
+        </footer>
 
-                if (element.dataset['setinner'])
-                    element.innerText = date.toLocaleDateString();
-            }
-        })
-    </script>
-</body>
+        <script>
+            window.addEventListener("DOMContentLoaded", function () {
+                const currentDateSel =
+                    document.getElementsByClassName("current-date");
+                const date = new Date();
+
+                for (const element of currentDateSel) {
+                    element.dateTime = date.toISOString();
+
+                    if (element.dataset["setinner"])
+                        element.innerText = date.toLocaleDateString();
+                }
+            });
+        </script>
+    </body>
 </html>
