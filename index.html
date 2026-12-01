@@ -3,16 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
     <title>Przemysław Szafraniec</title>
+    <style>
+        :root {
+            --champagne: #FBEED2;
+
+            font-family: "Inter", sans-serif;
+            font-optical-sizing: auto;
+            font-style: normal;
+            line-height: 1.5;
+
+            background: var(--champagne);
+        }
+
+        body {
+            margin: 0;
+            padding: 1rem;
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        header, main, footer {
+            margin: 2rem 0;
+        }
+
+        a {
+            position: relative;
+            color: #9d6b00;
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 2px solid currentColor;
+
+            &::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background-color: currentColor;
+                opacity: 0.25;
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.25s ease-in-out;
+            }
+
+            &:hover::before {
+                transform: scaleX(1);
+            }
+        }
+
+        header {
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 0.5rem;
+                font-style: italic;
+            }
+        }
+
+        footer {
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
     <header>
         <h1>Przemysław Szafraniec</h1>
-        <p>Also known as: nimplex, <a href="https://qrz.com/db/SO1L" rel="author" target="_blank">SO1L</a></p>
+        <p>Also known as: nimplex, <a href="https://qrz.com/db/SO1L" rel="author noopener" target="_blank">SO1L</a></p>
     </header>
+
+    <hr>
     
     <main>
-
+        <p>I'm passionate about programming, technology, ham radio, music, electronics and cars. Currently I'm working on various projects including:</p>
+        <ul>
+            <li><a href="https://github.com/Awwtism-Studio" rel="noopener" target="_blank">Awwtism</a> game studio (<time datetime="2025">2025</time> - <time datetime="" class="current-date">currently</time>)</li>
+            <li>...</li>
+        </ul>
+        <p>My main rig runs on Arch Linux (hyprland in past, currently plasma 6), my editor of choice is <a href="https://helix-editor.com/" rel="external noopener noreferrer" target="_blank">Helix</a>. You can find my current dotfiles (updated regulary) in this <a href="https://codeberg.org/nimplex/dotfiles" rel="external noopener noreferrer target="_blank">repo</a>.</p>
+        <p>You can find more information about my work on my <a href="https://github.com/nimplex" rel="noopener" target="_blank">GitHub</a> or <a href="https://codeberg.org/nimplex" rel="noopener" target="_blank">Codeberg</a>.</p>
     </main>
+
+    <footer>
+        <p>made in Poland</p>
+        <time class="current-date" datetime="" data-setInner="true"></time>
+    </footer>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            const currentDateSel = document.getElementsByClassName("current-date");
+            const date = new Date();                
+
+            for (const element of currentDateSel)
+            {
+                element.dateTime = date.toISOString();
+
+                if (element.dataset['setinner'])
+                    element.innerText = date.toLocaleDateString();
+            }
+        })
+    </script>
 </body>
 </html>
