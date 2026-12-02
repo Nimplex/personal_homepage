@@ -28,30 +28,62 @@
         </style>
     </head>
     <body>
-        <main>
+        <header>
             <h1>Dokumentacja podłączenia radiowęzła</h1>
+        </header>
 
-            <h2>Plan budynku</h2>
+        <hr />
+
+        <main>
+            <h2>Założenia wstępne</h2>
+            <p>Połączenie prowadzi z izolatki do dyżurki jedną skrętką o długości około 30 metrów.</p>
             <p>
-                Izolatka → skrętka (ok. 30 metrów) → dyżurka.<br />
-                Po obu stronach kabel zakończony keystone'ami w standardzie RJ45 B.
+                Instalację zaprojektowaliśmy z myślą o przyszłych naprawach i remontach. Kabel jest zakończony po obu
+                stronach keystone'ami w standardzie RJ45 B, a połączenia z poszczególnymi urządzeniami wykonujemy
+                dopiero w dodatkowej puszce. Jeśli kabel zostanie uszkodzony, wystarczy poprowadzić nowy, zakończyć go
+                keystonem i podłączyć do puszki.
             </p>
- 
+            <p>
+                Żeby ograniczyć liczbę kabli, przesyłamy audio i internet jedną skrętką. Na dwóch parach działa
+                Fast Ethernet (100Base-T), co ogranicza prędkość połączenia do 100 Mb/s. W tym miejscu nie
+                potrzebujemy większej przepustowości.
+            </p>
+            <p>
+                W tym celu zmieniliśmy przeznaczenie poszczególnych par w skrętce. Schemat poniżej pokazuje, jak
+                zostały wykorzystane; szczegóły opisujemy w dalszej części dokumentacji.
+            </p>
+
             <figure>
-                <img src="./schema.png" alt="Schemat połączenia radiowęzła" />
-                <figcaption>Schemat połączenia radiowęzła</figcaption>
+                <img src="./schema.png" alt="Schemat połączenia radiowęzła">
+                <figcaption>Rys. 1. Schemat połączenia radiowęzła</figcaption>
+            </figure>
+
+            <p>
+                Tor audio jest oddzielony galwanicznie od reszty instalacji za pomocą transformatorów
+                separująco-symetryzujących (izolatorów pętli masy 1:1) zamontowanych na obu końcach. Między
+                pomieszczeniami sygnał biegnie pływającą parą symetryczną (+ i -). Zakłócenia z sąsiednich par
+                Fast Ethernetu indukują się niemal jednakowo w obu żyłach, dzięki czemu znoszą się na uzwojeniu
+                odbiorczym.
+            </p>
+
+            <figure>
+                <img src="./stereo-audio-isolator-screw-connectors.jpg" alt="Zdjęcie transformatora separująco-symetryzującego" width="400"  />
+                <figcaption>
+                    Rys. 2. Transformator separująco-symetryzujący (izolator pętli masy 1:1) z zaciskami śrubowymi.
+                </figcaption>
             </figure>
 
             <h2>W dyżurce</h2>
             <p>
-                Do gniazda ściennego (port 1) podłączona jest skrętka z pokoju radiowęzła. Rozdzielacz ma trzy gniazda
-                RJ45. Gniazdo 1 jest wejściem sygnału z radiowęzła. Wewnątrz wykonano krosownicę z przesunięciem par.
+                Do gniazda ściennego (portu 1) podłączona jest skrętka z pokoju radiowęzła. Rozdzielacz ma trzy
+                gniazda RJ45. Gniazdo 1 przyjmuje sygnał z radiowęzła, a wewnątrz rozdzielacza wykonana jest
+                krosownica z przesunięciem par.
             </p>
 
             <h3>Sygnał audio do sterownika</h3>
             <p>
-                Symetryczny sygnał audio z radiowęzła przechodzi z pinów 1 i 2 na gnieździe wejściowym do pinów 4 i 5
-                gniazda 2 (STEROWNIK).
+                Symetryczny sygnał audio z radiowęzła jest przeprowadzony z pinów 1 i 2 gniazda wejściowego na piny
+                4 i 5 gniazda 2 (STEROWNIK).
             </p>
             <table>
                 <thead>
@@ -71,12 +103,15 @@
                     </tr>
                 </tbody>
             </table>
-            <p>Do sterownika doprowadź dźwięk wyłącznie na pinach 4 i 5. Pozostałe piny pozostaw niepodłączone.</p>
+            <p>
+                Do sterownika doprowadź sygnał audio wyłącznie na pinach 4 i 5. Pozostałe piny pozostaw
+                niepodłączone.
+            </p>
 
             <h3>Internet</h3>
             <p>
-                Gniazdo 3 służy do podłączenia internetu. Piny 4, 5, 7 i 8 pozostają niepodłączone; piny 1, 2, 3 i 6 są
-                przeprowadzone na wyjście do radiowęzła:
+                Gniazdo 3 służy do podłączenia internetu. Piny 4, 5, 7 i 8 pozostają niepodłączone. Piny 1, 2, 3 i 6
+                są przeprowadzone na wyjście do radiowęzła:
             </p>
             <table>
                 <thead>
@@ -104,15 +139,35 @@
                     </tr>
                 </tbody>
             </table>
-            <p>Na dwóch parach działa FastEthernet (100Base-T).</p>
-
             <figure>
                 <img src="./RJ-45-BASE100-T.png" alt="Schemat połączenia RJ45 B" />
-                <figcaption>fig 1. Schemat połączenia RJ45 B Fast Ethernet (reszta par nie jest wykorzystywana)</figcaption>
+                <figcaption>
+                    Rys. 3. Schemat połączenia RJ45 B Fast Ethernet. Pozostałe pary nie są wykorzystywane.
+                </figcaption>
             </figure>
 
             <h2>W izolatce (sala 2)</h2>
+
+            <p>
+                W izolatce (sali 2) znajduje się gniazdo ścienne RJ45, do którego doprowadzona jest skrętka z dyżurki.
+                Obok gniazda zamontowaliśmy rozdzielacz z dwoma gniazdami RJ45 i jednym gniazdem JACK 6.3 mm.
+                Gniazdo 1 przyjmuje sygnał z gniazda ściennego. Wewnątrz rozdzielacza wykonana jest krosownica
+                z przesunięciem par, a gniazdo 2 służy do wyprowadzenia sygnału audio.
+            </p>
+
+            <h3>Podłączenie audio</h3>
+            <p>
+                Sygnał audio z miksera podłączamy do gniazda 2, połączonego z uzwojeniem pierwotnym (wejściem)
+                transformatora. Uzwojenie wtórne (wyjście) podłączyliśmy w krosownicy do pinów 1 i 2
+                (biało-pomarańczowego i pomarańczowego).
+            </p>
+
+            <h2>Metadane:</h2>
+            <p>Napisano: 2026-12-02</p>
+            <p>Edytowano: 2026-12-03</p>
         </main>
+
+        <hr />
 
         <footer>
             <p>
