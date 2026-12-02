@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Pomysły</title>
+        <meta name="description" content="Personal homepage of Przemysław Szafraniec" />
+        <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
+        <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
+        <link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-title" content="nimplex.pl" />
+        <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+        <link rel="stylesheet" href="/assets/style.css" />
+    </head>
+    <body>
+        <header>
+            <h1>Pomysły</h1>
+        </header>
+
+        <hr />
+
+        <main>
+            <h2>Wpisy</h2>
+            <ul>
+                <li>
+                    <a href="../zsm_radiowezel/podlaczenie_radiowezel.html">Podłączenie radiowęzła w ZSM</a>
+                </li>
+            </ul>
+            <p><a href="../../">Powrót do strony głównej</a></p>
+        </main>
+
+        <hr />
+
+        <footer>
+            <p>
+                Made in Poland
+                <a
+                    href="/assets/Animated-Flag-Poland.gif"
+                    rel="noopener"
+                    target="_blank"
+                    aria-label="Animated Poland flag (full resolution)"
+                    ><picture
+                        ><source
+                            srcset="/assets/Animated-Flag-Poland-static.png"
+                            media="(prefers-reduced-motion: reduce)" />
+                        <img src="/assets/Animated-Flag-Poland.gif" alt="Poland flag" height="20" /></picture
+                ></a>
+            </p>
+            <p>
+                The source code for this website is available on
+                <a href="https://github.com/nimplex/personal_homepage" rel="noopener" target="_blank">GitHub</a>
+                and is licensed under the
+                <a href="/LICENSE" rel="noopener" target="_blank">MIT License</a>.
+            </p>
+            <p>
+                Original written content is available under the
+                <a
+                    href="https://creativecommons.org/licenses/by/4.0/"
+                    rel="external noopener noreferrer"
+                    target="_blank"
+                    >CC BY 4.0 license</a
+                >; source code and third-party media are excluded and remain under their respective terms.
+            </p>
+            <details>
+                <summary>Asset credits and licenses</summary>
+                <ul>
+                    <li>
+                        Polish flag animation: Dave Johnston,
+                        <a
+                            href="https://commons.wikimedia.org/wiki/File:Animated-Flag-Poland.gif"
+                            rel="external noopener noreferrer"
+                            target="_blank"
+                            >Animated-Flag-Poland.gif</a
+                        >
+                        on Wikimedia Commons.
+                    </li>
+                    <li>
+                        Inter font by
+                        <a href="https://github.com/rsms/inter" rel="external noopener noreferrer" target="_blank"
+                            >The Inter Project Authors</a
+                        >, licensed under the <a href="/assets/inter-font/LICENSE.txt">SIL Open Font License 1.1</a>.
+                    </li>
+                </ul>
+            </details>
+            <time class="current-date" datetime="2026" data-setInner="true">2026</time>
+        </footer>
+
+        <script>
+            window.addEventListener("DOMContentLoaded", function () {
+                const currentDateSel = document.getElementsByClassName("current-date");
+                const date = new Date();
+
+                for (const element of currentDateSel) {
+                    element.dateTime = date.toISOString();
+
+                    if (element.dataset["setinner"]) element.innerText = date.toLocaleDateString();
+                }
+            });
+        </script>
+    </body>
+</html>
