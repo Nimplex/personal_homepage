@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Podłączenie radiowęzła</title>
+        <meta name="description" content="Personal homepage of Przemysław Szafraniec (nimplex)." />
+        <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
+        <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
+        <link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-title" content="nimplex.pl" />
+        <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+        <link rel="stylesheet" href="/assets/style.css" />
+        <style>
+            table {
+                border-collapse: collapse;
+            }
+            table,
+            th,
+            td {
+                border: 1px solid var(--foreground);
+            }
+            th,
+            td {
+                padding: 1rem;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>Dokumentacja podłączenia radiowęzła</h1>
+
+            <h2>Plan budynku</h2>
+            <p>
+                Izolatka → skrętka (ok. 30 metrów) → dyżurka.<br />
+                Po obu stronach kabel zakończony keystone'ami w standardzie RJ45 B.
+            </p>
+ 
+            <figure>
+                <img src="./schema.png" alt="Schemat połączenia radiowęzła" />
+                <figcaption>Schemat połączenia radiowęzła</figcaption>
+            </figure>
+
+            <h2>W dyżurce</h2>
+            <p>
+                Do gniazda ściennego (port 1) podłączona jest skrętka z pokoju radiowęzła. Rozdzielacz ma trzy gniazda
+                RJ45. Gniazdo 1 jest wejściem sygnału z radiowęzła. Wewnątrz wykonano krosownicę z przesunięciem par.
+            </p>
+
+            <h3>Sygnał audio do sterownika</h3>
+            <p>
+                Symetryczny sygnał audio z radiowęzła przechodzi z pinów 1 i 2 na gnieździe wejściowym do pinów 4 i 5
+                gniazda 2 (STEROWNIK).
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Wejście z radiowęzła</th>
+                        <th>Gniazdo 2 — STEROWNIK</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pin 1 — biało-pomarańczowy</td>
+                        <td>Pin 4 — niebieski</td>
+                    </tr>
+                    <tr>
+                        <td>Pin 2 — pomarańczowy</td>
+                        <td>Pin 5 — biało-niebieski</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Do sterownika doprowadź dźwięk wyłącznie na pinach 4 i 5. Pozostałe piny pozostaw niepodłączone.</p>
+
+            <h3>Internet</h3>
+            <p>
+                Gniazdo 3 służy do podłączenia internetu. Piny 4, 5, 7 i 8 pozostają niepodłączone; piny 1, 2, 3 i 6 są
+                przeprowadzone na wyjście do radiowęzła:
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Gniazdo 3 — internet</th>
+                        <th>Wyjście do radiowęzła</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pin 1 — biało-pomarańczowy</td>
+                        <td>Pin 3 — biało-zielony</td>
+                    </tr>
+                    <tr>
+                        <td>Pin 2 — pomarańczowy</td>
+                        <td>Pin 6 — zielony</td>
+                    </tr>
+                    <tr>
+                        <td>Pin 3 — biało-zielony</td>
+                        <td>Pin 5 — biało-niebieski</td>
+                    </tr>
+                    <tr>
+                        <td>Pin 6 — zielony</td>
+                        <td>Pin 4 — niebieski</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Na dwóch parach działa FastEthernet (100Base-T).</p>
+
+            <figure>
+                <img src="./RJ-45-BASE100-T.png" alt="Schemat połączenia RJ45 B" />
+                <figcaption>fig 1. Schemat połączenia RJ45 B Fast Ethernet (reszta par nie jest wykorzystywana)</figcaption>
+            </figure>
+
+            <h2>W izolatce (sala 2)</h2>
+        </main>
+
+        <footer>
+            <p>
+                Made in Poland
+                <a
+                    href="./assets/Animated-Flag-Poland.gif"
+                    rel="noopener"
+                    target="_blank"
+                    aria-label="Animated Poland flag (full resolution)"
+                    ><picture
+                        ><source
+                            srcset="./assets/Animated-Flag-Poland-static.png"
+                            media="(prefers-reduced-motion: reduce)" />
+                        <img src="/assets/Animated-Flag-Poland.gif" alt="Poland flag" height="20" /></picture
+                ></a>
+            </p>
+            <p>
+                The source code for this website is available on
+                <a href="https://github.com/nimplex/personal_homepage" rel="noopener" target="_blank">GitHub</a>
+                and is licensed under the
+                <a href="/LICENSE" rel="noopener" target="_blank">MIT License</a>.
+            </p>
+            <p>
+                Original written content is available under the
+                <a
+                    href="https://creativecommons.org/licenses/by/4.0/"
+                    rel="external noopener noreferrer"
+                    target="_blank"
+                    >CC BY 4.0 license</a
+                >; source code and third-party media are excluded and remain under their respective terms.
+            </p>
+            <details>
+                <summary>Asset credits and licenses</summary>
+                <ul>
+                    <li>
+                        Polish flag animation: Dave Johnston,
+                        <a
+                            href="https://commons.wikimedia.org/wiki/File:Animated-Flag-Poland.gif"
+                            rel="external noopener noreferrer"
+                            target="_blank"
+                            >Animated-Flag-Poland.gif</a
+                        >
+                        on Wikimedia Commons.
+                    </li>
+                    <li>
+                        Inter font by
+                        <a href="https://github.com/rsms/inter" rel="external noopener noreferrer" target="_blank"
+                            >The Inter Project Authors</a
+                        >, licensed under the <a href="./assets/inter-font/LICENSE.txt">SIL Open Font License 1.1</a>.
+                    </li>
+                    <li>
+                        fig 1. RJ45 B Fast Ethernet diagram by Handige Harrie on <a href="https://commons.wikimedia.org/wiki/File:RJ-45_TIA-568B_100MB_%282%29_Right.png" rel="external noopener noreferrer" target="_blank">Wikimedia Commons</a>, licensed under
+                        <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="external noopener noreferrer" target="_blank">CC BY-SA 4.0 license</a>.
+                    </li>
+                </ul>
+            </details>
+            <time class="current-date" datetime="2026" data-setInner="true">2026</time>
+        </footer>
+
+        <script>
+            window.addEventListener("DOMContentLoaded", function () {
+                const currentDateSel = document.getElementsByClassName("current-date");
+                const date = new Date();
+
+                for (const element of currentDateSel) {
+                    element.dateTime = date.toISOString();
+
+                    if (element.dataset["setinner"]) element.innerText = date.toLocaleDateString();
+                }
+            });
+        </script>
+    </body>
+</html>

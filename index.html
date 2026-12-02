@@ -4,133 +4,19 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Przemysław Szafraniec</title>
-        <meta
-            name="description"
-            content="Personal homepage of Przemysław Szafraniec (nimplex)."
-        />
+        <meta name="description" content="Personal homepage of Przemysław Szafraniec (nimplex)." />
         <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
         <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
         <link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
         <meta name="apple-mobile-web-app-title" content="nimplex.pl" />
         <link rel="manifest" href="/assets/favicon/site.webmanifest" />
-        <style>
-            @font-face {
-                font-family: "InterVariable";
-                src: url("./assets/inter-font/InterVariable.ttf") format("truetype");
-                font-weight: 100 900;
-                font-style: normal;
-                font-display: swap;
-            }
-
-            :root {
-                --background: #fbf7ee;
-                --foreground: #1f1b16;
-                --accent: #7a4a00;
-
-                font-family: "InterVariable", sans-serif;
-                font-optical-sizing: auto;
-                font-style: normal;
-                line-height: 1.5;
-
-                color: var(--foreground);
-                background: var(--background);
-            }
-
-            @media (prefers-color-scheme: dark) {
-                :root {
-                    --background: #15130f;
-                    --foreground: #e9e4d8;
-                    --accent: #f0b44c;
-                }
-            }
-
-            body {
-                margin: 0;
-                padding: 1rem;
-                max-width: 880px;
-                margin: 0 auto;
-            }
-
-            header,
-            main,
-            footer {
-                margin: 2rem 0;
-            }
-
-            header {
-                h1 {
-                    font-size: 2rem;
-                    margin-bottom: 0.5rem;
-                }
-            }
-
-            h2 {
-                margin-top: 2rem;
-                padding-left: 0.75rem;
-                border-left: 3px solid var(--accent);
-                font-size: 1.25rem;
-            }
-
-            footer {
-                text-align: center;
-
-                details {
-                    summary {
-                        cursor: pointer;
-                        text-align: center;
-                    }
-
-                    text-align: justify;
-                }
-            }
-
-            a {
-                position: relative;
-                color: var(--accent);
-                text-decoration: none;
-                font-weight: bold;
-                border-bottom: 2px solid currentColor;
-
-                &:has(picture) {
-                    display: inline-flex;
-                    align-items: center;
-                    vertical-align: middle;
-                    border: none;
-                }
-
-                &::before {
-                    content: "";
-                    position: absolute;
-                    left: 0;
-                    top: 0;
-                    width: 100%;
-                    height: 100%;
-                    background-color: currentColor;
-                    opacity: 0.25;
-                    transform: scaleX(0);
-                    transform-origin: left;
-                    transition: transform 0.25s ease-in-out;
-                }
-
-                &:hover::before {
-                    transform: scaleX(1);
-                }
-            }
-
-            @media (prefers-reduced-motion: reduce) {
-                a::before {
-                    content: none;
-                }
-            }
-        </style>
+        <link rel="stylesheet" href="./assets/style.css" />
     </head>
 
     <body>
         <header>
-            <h1>
-                Przemysław Szafraniec
-            </h1>
+            <h1>Przemysław Szafraniec</h1>
             <p>
                 Also known as: nimplex,
                 <a href="https://qrz.com/db/SO1L" rel="author noopener" target="_blank">SO1L</a>
